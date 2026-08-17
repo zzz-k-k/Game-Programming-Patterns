@@ -1,0 +1,73 @@
+# ---- 构建目录 ----
+build/
+Build/
+out/
+cmake-build-*/
+
+# ---- CMake 生成物 ----
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+CMakeUserPresets.json
+compile_commands.json
+_deps/
+
+# ---- 编译产物 ----
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.gch
+*.pch
+
+# ---- 构建系统中间文件 ----
+.ninja_deps
+.ninja_log
+*.ninja
+Makefile
+
+# ---- Visual Studio / MSVC ----
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.*
+*.user
+Debug/
+Release/
+x64/
+x86/
+
+# ---- 其他 IDE / 编辑器 ----
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# ---- 操作系统 ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ---- 调试与分析 ----
+*.log
+core
+vgcore.*
+callgrind.out.*
+perf.data*
