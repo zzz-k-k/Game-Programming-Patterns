@@ -1,10 +1,12 @@
-#include"playercommand.hpp"
+#include"playerCommand.hpp"
 #include"getkey.hpp"
+#include<map>
 
 class inputHandler
 {
     Character character;
     std::string currentKey=readKey();
+    std::unordered_map<std::string,Command*> keyBindings;
 public:
     frontCommand* frontButton;
     backCommand* backButton;
@@ -13,22 +15,10 @@ public:
 
     void inputhandler()
     {
-        if(keypress.w)
-        {
-            frontButton->execute(character);
-        }
-        else if()
-        {
-            backButton->execute(character);
-        }
-        else if()
-        {
-            leftButton->execute(character);
-        }
-        else if()
-        {
-            rightButton->execute(character);
-        }
+        keyBindings["w"] = frontButton;
+        keyBindings["s"] = backButton;
+        keyBindings["a"] = leftButton;
+        keyBindings["d"] = rightButton;
     }
 
 };
