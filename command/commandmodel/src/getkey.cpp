@@ -2,6 +2,7 @@
 
 #if defined(_WIN32)
 #include <conio.h>
+#include <windows.h>
 #else
 #include <cerrno>
 #include <poll.h>
@@ -11,6 +12,24 @@
 
 namespace
 {
+struct KeyEntry 
+{
+    int         virtualKey;
+    const char* name;
+};
+
+// 要检查的键，加新键只改这张表
+const KeyEntry KEYS[] = 
+{
+    {'W',       "w"},
+    {'S',       "s"},
+    {'A',       "a"},
+    {'D',       "d"},
+    {VK_ESCAPE, "ESC"},
+};
+
+bool inputMode=true;
+
 std::string arrowName(int key)
 {
 #if defined(_WIN32)
@@ -85,21 +104,42 @@ bool inputAvailable(int timeoutMilliseconds)
 #endif
 }
 
+void switchMode()
+{
+    inputMode=!inputMode;
+}
+
 std::string readKey()
 {
 #if defined(_WIN32)
-    int key = _getch();
-    if (key == 0 || key == 0xE0)
+    while(inputMode)
     {
-        return arrowName(_getch());
+        for (const KeyEntry& entry : KEYS)
+        {
+            if (GetAsyncKeyState(entry.virtualKey) & 0x8000)   // 当前按下
+            {
+                Sleep(50);                  // 控制连续触发的速率
+                return entry.name;
+            }
+        }
+        Sleep(1);
     }
 
-    if (key == 27)
+    if(!inputMode)
     {
-        return "ESC";
+        int key = _getch();
+        if (key == 0 || key == 0xE0)
+        {
+            return arrowName(_getch());
+        }
+    
+        if (key == 27)
+        {
+            return "ESC";
+        }
+    
+        return std::string(1, static_cast<char>(key));
     }
-
-    return std::string(1, static_cast<char>(key));
 #else
     termios oldSettings{};
     if (tcgetattr(STDIN_FILENO, &oldSettings) == -1)
