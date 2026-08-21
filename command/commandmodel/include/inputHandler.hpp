@@ -1,24 +1,21 @@
+#pragma once
 #include"playerCommand.hpp"
 #include"getkey.hpp"
 #include<map>
-
+#include<iostream>
 class inputHandler
 {
-    Character character;
-    std::string currentKey=readKey();
-    std::unordered_map<std::string,Command*> keyBindings;
+    
 public:
-    frontCommand* frontButton;
-    backCommand* backButton;
-    leftCommand* leftButton;
-    rightCommand* rightButton;
+    std::map<std::string,Command*> keyBindings;
+    
+    
 
-    void inputhandler()
+    void handleInput(std::string key,Character& character)
     {
-        keyBindings["w"] = frontButton;
-        keyBindings["s"] = backButton;
-        keyBindings["a"] = leftButton;
-        keyBindings["d"] = rightButton;
+        auto it=keyBindings.find(key);
+        if (it == keyBindings.end()) { std::cout << key << " 未绑定\n"; return; }
+        it->second->execute(character);
     }
 
 };

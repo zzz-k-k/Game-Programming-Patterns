@@ -28,6 +28,8 @@ struct GameWorld {
     std::vector<Enemy> enemies;
 };
 
+
+
 void registerBuiltInCommands(CommandRegistry& registry) {
     registry.add(CommandDefinition{
         "help",
@@ -117,6 +119,8 @@ void registerGameCommands(CommandRegistry& registry, GameWorld& world) {
             return CommandResult::success(output.str());
         }});
 }
+
+
 
 }  // namespace
 

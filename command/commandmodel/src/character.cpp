@@ -1,18 +1,19 @@
 #include<iostream>
+#include"character.hpp"
 
-void movefront()
+void Character::movefront()
 {
     std::cout<<"movefront\n";
 }
-void moveback()
+void Character::moveback()
 {
     std::cout<<"moveback\n";
 }
-void moveleft()
+void Character::moveleft()
 {
     std::cout<<"moveleft\n";
 }
-void moveright()
+void Character::moveright()
 {
     std::cout<<"moveright\n";
 }
