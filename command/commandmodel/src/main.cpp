@@ -1,4 +1,5 @@
 #include "inputHandler.hpp"
+#include "history.hpp"
 
 
 struct PlayerCommands {              // 拥有所有命令对象
@@ -22,13 +23,33 @@ int main()
     PlayerCommands commands;
     Character player;
     inputHandler handler;
+    History history;
 
     initialization(handler,commands);
     while(true)
     {
         std::string currentKey=readKey();
         if (currentKey.empty() || currentKey == "q") break;
-        handler.handleInput(currentKey,player);
+        
+        ////replay，undo，redo
+        else if(currentKey=="r")
+        {
+            history.replay();
+        }
+        else if(currentKey=="z")
+        {
+            history.undo();
+        }
+        else if(currentKey=="x")
+        {
+            history.redo();
+        }
+        else
+        {
+
+            handler.handleInput(currentKey,player,history);
+        }
+
     }
     
 }

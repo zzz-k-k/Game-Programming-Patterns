@@ -25,6 +25,9 @@ const KeyEntry KEYS[] =
     {'S',       "s"},
     {'A',       "a"},
     {'D',       "d"},
+    {'R',       "r"},//replay，undo，redo
+    {'Z',       "z"},
+    {'X',       "x"},
     {VK_ESCAPE, "ESC"},
 };
 
@@ -118,7 +121,7 @@ std::string readKey()
         {
             if (GetAsyncKeyState(entry.virtualKey) & 0x8000)   // 当前按下
             {
-                Sleep(50);                  // 控制连续触发的速率
+                Sleep(100);                  // 控制连续触发的速率
                 return entry.name;
             }
         }
